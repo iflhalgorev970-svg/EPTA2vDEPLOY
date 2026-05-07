@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    --background: 255 255 255;
+    --foreground: 10 10 10;
+    --border: 243 244 246; /* gray-100 */
+  }
+  
+  .dark {
+    --background: 9 9 11; /* Zinc-950 */
+    --foreground: 243 244 246;
+    --border: 24 24 27; /* Zinc-900 */
+  }
+}
+
+body {
+  @apply bg-white dark:bg-zinc-950 text-gray-900 dark:text-zinc-100 antialiased transition-colors duration-200;
+}
+
+@keyframes spin-42 {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.loader-42 {
+  display: inline-block;
+  font-weight: 900;
+  font-size: 1.5rem;
+  animation: spin-42 2s linear infinite;
+  user-select: none;
+}
+
+.border-custom {
+  border-color: rgb(var(--border));
+}
